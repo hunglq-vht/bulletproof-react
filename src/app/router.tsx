@@ -42,7 +42,6 @@ export const createAppRouter = (queryClient: QueryClient) =>
           <AppRoot />
         </ProtectedRoute>
       ),
-      ErrorBoundary: AppRootErrorBoundary,
       children: [
         {
           path: paths.app.discussions.path,

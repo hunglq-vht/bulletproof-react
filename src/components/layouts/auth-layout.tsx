@@ -6,7 +6,6 @@ import logo from '@/assets/logo.svg';
 import { Head } from '@/components/seo';
 import { Link } from '@/components/ui/link';
 import { paths } from '@/config/paths';
-import { useUser } from '@/lib/auth';
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -14,19 +13,10 @@ type LayoutProps = {
 };
 
 export const AuthLayout = ({ children, title }: LayoutProps) => {
-  const user = useUser();
   const [searchParams] = useSearchParams();
   const redirectTo = searchParams.get('redirectTo');
 
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (user.data) {
-      navigate(redirectTo ? redirectTo : paths.app.dashboard.getHref(), {
-        replace: true,
-      });
-    }
-  }, [user.data, navigate, redirectTo]);
 
   return (
     <>

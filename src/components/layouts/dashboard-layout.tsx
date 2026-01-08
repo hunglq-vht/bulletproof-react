@@ -6,8 +6,7 @@ import logo from '@/assets/logo.svg';
 import { Button } from '@/components/ui/button';
 import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer';
 import { paths } from '@/config/paths';
-import { useLogout } from '@/lib/auth';
-import { ROLES, useAuthorization } from '@/lib/authorization';
+import { ROLES } from '@/lib/authorization';
 import { cn } from '@/utils/cn';
 import { AppSidebar } from '../app-sidebar';
 import {
@@ -82,34 +81,12 @@ const Progress = () => {
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
-  const logout = useLogout({
-    onSuccess: () => navigate(paths.auth.login.getHref(location.pathname)),
-  });
-  const { checkAccess } = useAuthorization();
-  const navigation = [
-    { name: 'Dashboard', to: paths.app.dashboard.getHref(), icon: Home },
-    { name: 'Discussions', to: paths.app.discussions.getHref(), icon: Folder },
-    checkAccess({ allowedRoles: [ROLES.ADMIN] }) && {
-      name: 'Users',
-      to: paths.app.users.getHref(),
-      icon: Users,
-    },
-  ].filter(Boolean) as SideNavigationItem[];
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted-foreground">
       <AppHeader />
-      <div className="absolute top-1 left-1/2 -translate-x-1/2 z-20 h-16">
-        <div className="flex h-full w-full gap-3 justify-between">
-          <h1 className="flex items-center font-sans gap-2 text-5xl font-bold">
-            UTM QUỐC GIA
-          </h1>
-          <div className="flex items-center gap-4 text-sm">
-            <span>11:11 UTC</span>
-          </div>
-        </div>
-      </div>
-      <aside className="absolute left-4 top-10 z-20 flex w-80 flex-col gap-12">
+
+      <aside className="absolute left-4 top-5 z-20 flex w-80 flex-col gap-3">
         <NetworkStation />
 
         <NetworkStation />
