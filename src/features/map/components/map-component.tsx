@@ -10,7 +10,7 @@ export const MapComponent = () => {
         zoom: 10,
       }}
       style={{ width: '100%', height: '100%' }}
-      mapStyle="https://national.utm.vn:9443/ms-tile-server/styles/dataviz-light/style.json"
+      mapStyle="https://national.utm.vn:9443/ms-tile-server/styles/dataviz-dark/style.json"
     />
   );
 };

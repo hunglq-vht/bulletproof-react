@@ -9,13 +9,13 @@ export const DockBar = () => {
   const menuItems = [
     { name: 'Cài đặt', icon: <Settings /> },
     { name: 'Lọc', icon: <Filter /> },
-    { name: 'Thời tiết', icon: <CloudSun /> },
+    // { name: 'Thời tiết', icon: <CloudSun /> },
     { name: 'Danh mục', icon: <LayoutGrid /> },
     { name: 'Chú ý', icon: <CircleAlert /> },
   ];
   return (
-    <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 bg-background rounded-md">
-      <div className="flex items-center  bg-background rounded-md px-2 py-1 backdrop-blur-md shadow-lg text-sm">
+    <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 bg-background rounded-lg">
+      <div className="flex items-center  bg-background rounded-lg px-2 py-1 backdrop-blur-md shadow-lg text-sm">
         {menuItems.map((item) => {
           return (
             <button

@@ -54,7 +54,7 @@ export const NetworkStation = () => {
     <Collapsible
       open={isOpen}
       onOpenChange={setIsOpen}
-      className="flex w-[300px] flex-col gap-2  p-2 rounded-md bg-background"
+      className="flex opacity-75 w-[320px] flex-col gap-2  p-2 rounded-md bg-background"
     >
       <CollapsibleTrigger className="bg-background py-1 px-2 rounded-lg text-left">
         <div className="flex items-center justify-between gap-4">

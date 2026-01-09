@@ -22,6 +22,8 @@ import { NetworkStation } from '@/features/networkStations/components/network-st
 import { DockBar } from '@/features/dockBar/components/dock-bar';
 import { AppHeader } from '@/features/header/app-header';
 import { AppHeader2 } from '@/features/header/header2';
+import { WeatherCondition } from '@/features/weather/component/weather-condition';
+import { toast } from 'sonner';
 
 type SideNavigationItem = {
   name: string;
@@ -83,11 +85,18 @@ const Progress = () => {
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
 
+  useEffect(() => {
+    toast.warning('DJI Mavic 3 Pro - UAS130596 vi phạm hành lang bay', {
+      description: 'Vị trí: Rd20 CNC Hòa Lạc',
+    });
+  }, []);
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted-foreground">
       <AppHeader2 />
 
       <aside className="absolute left-4 top-5 z-20 flex w-80 flex-col gap-3">
+        <WeatherCondition />
         <NetworkStation />
 
         <NetworkStation />

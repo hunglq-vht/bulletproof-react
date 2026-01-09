@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import {
   InputGroup,
   InputGroupAddon,
@@ -16,37 +17,50 @@ export const AppHeader2 = () => {
           <div className="pointer-events-none flex w-full items-center justify-between">
             <div className="absolute top-0 w-full hidden"></div>
             <div className="relative flex h-16 w-full items-center justify-end mt-1.5">
+              {/* Main title */}
               <div className="absolute inset-x-0 mx-auto flex grow justify-center">
                 <div className="pointer-events-auto flex items-center gap-2">
                   <Radar size={48} />
                   <h1 className="text-4xl font-bold font-sans">UTM QUỐC GIA</h1>
                 </div>
               </div>
+              {/* Right tool */}
               <div className="pointer-events-auto relative mr-4 flex items-center justify-between space-x-4 text-sm xl:space-x-8">
                 <span className="items-baseline space-x-1 text-primary flex">
                   <time className="text-base">09:34</time>
                   <span className="text-xs">UTC + 07</span>
                 </span>
                 <div className="w-auto">
-                  <InputGroup className="outline-none">
+                  <InputGroup className="outline-none focus:outline-none bg-primary focus-visible:bg-primary focus:bg-primary dark:bg-primary">
                     <InputGroupInput
                       placeholder="Tìm kiếm chuyến bay"
-                      className="bg-primary outline-none"
+                      data-slot="input-group-control"
+                      className="bg-primary focus-visible:bg-primary focus:bg-primary "
                     />
                     <InputGroupAddon align="inline-end">
-                      <div className=" text-primary flex size-4 items-center justify-center">
+                      <div className=" text-primary-foreground flex size-4 items-center justify-center">
                         <Search />
                       </div>
                     </InputGroupAddon>
                   </InputGroup>
                 </div>
                 <div className="relative flex items-center">
-                  <User size={32} />
+                  <Button
+                    variant="ghost"
+                    className="py-0 px-0 text-xl [&_svg]:h-6 [&_svg]:w-6 hover:bg-transparent focus-visible:bg-transparent"
+                  >
+                    <User />
+                  </Button>
                 </div>
               </div>
-
               <div className="pointer-events-auto flex items-center justify-center size-10 mx-1">
-                <Menu size={32} />
+                <Button
+                  variant="ghost"
+                  size="icon-lg"
+                  className="py-0 px-0 text-xl [&_svg]:h-6 [&_svg]:w-6 hover:bg-transparent focus-visible:bg-transparent"
+                >
+                  <Menu />
+                </Button>
               </div>
             </div>
           </div>
