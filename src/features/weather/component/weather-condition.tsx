@@ -1,10 +1,8 @@
-import { Card } from '@/components/ui/card';
 import {
   CollapsibleContent,
-  Collapsible,
   CollapsibleTrigger,
-} from '@/components/ui/collapsible';
-// import { Collapsible, CollapsibleTrigger } from '@radix-ui/react-collapsible';
+  Collapsible,
+} from '@radix-ui/react-collapsible';
 import {
   Cloud,
   CloudRain,
@@ -16,6 +14,9 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { useState } from 'react';
+
+import { Card } from '@/components/ui/card';
+// import { Collapsible, CollapsibleTrigger } from '@radix-ui/react-collapsible';
 
 export const WeatherCondition = () => {
   const [isOpen, steIsOpen] = useState<boolean>(true);
@@ -41,9 +42,9 @@ export const WeatherCondition = () => {
     <Collapsible
       open={isOpen}
       onOpenChange={steIsOpen}
-      className="flex w-[320px] opacity-75 flex-col gap-2 p-2 rounded-md bg-background"
+      className="flex w-[320px] flex-col gap-2 rounded-md bg-background p-2 opacity-75"
     >
-      <CollapsibleTrigger className="bg-background py-1 px-2 rounded-lg">
+      <CollapsibleTrigger className="rounded-lg bg-background px-2 py-1">
         <div className="flex items-start justify-between text-primary">
           <div className="flex flex-col items-start">
             {isOpen ? (
@@ -64,12 +65,12 @@ export const WeatherCondition = () => {
           )}
         </div>
       </CollapsibleTrigger>
-      <CollapsibleContent className="flex flex-col gap-2 data-[state=open]:p-2 data-[state=closed]:p-0">
+      <CollapsibleContent className="flex flex-col gap-2 data-[state=closed]:p-0 data-[state=open]:p-2">
         {/* Current Temperature */}
-        <div className="flex items-center justify-between text-primary py-2">
+        <div className="flex items-center justify-between py-2 text-primary">
           <div className="flex items-center gap-3">
-            <Wind className="w-12 h-12" strokeWidth={1.5} />
-            <div className="text-4xl font-light whitespace-nowrap inline-flex items-center">
+            <Wind className="size-12" strokeWidth={1.5} />
+            <div className="inline-flex items-center whitespace-nowrap text-4xl font-light">
               1.4 m/s
             </div>
           </div>
@@ -80,7 +81,7 @@ export const WeatherCondition = () => {
         </div>
 
         {/* Hourly Forecast */}
-        <Card className="bg-background border backdrop-blur-sm rounded-3xl p-4 shadow-lg">
+        <Card className="rounded-3xl border bg-background p-4 shadow-lg backdrop-blur-sm">
           <div className="grid grid-cols-5 gap-2">
             {hourlyForecast.map((hour, index) => {
               const Icon = hour.icon;
@@ -89,11 +90,11 @@ export const WeatherCondition = () => {
                   key={`hour_${index}`}
                   className="flex flex-col items-center gap-2 text-center"
                 >
-                  <span className="text-xs text-primary font-medium">
+                  <span className="text-xs font-medium text-primary">
                     {hour.time}
                   </span>
-                  <Icon className="w-8 h-8 text-amber-400 " strokeWidth={1.5} />
-                  <div className="text-xs text-blue-400 font-medium">
+                  <Icon className="size-8 text-amber-400 " strokeWidth={1.5} />
+                  <div className="text-xs font-medium text-blue-400">
                     {hour.rain}%
                   </div>
 
@@ -104,36 +105,33 @@ export const WeatherCondition = () => {
           </div>
         </Card>
 
-        <Card className="bg-background border backdrop-blur-sm rounded-3xl p-4 shadow-log">
+        <Card className="rounded-3xl border bg-background p-4 shadow-lg backdrop-blur-sm">
           <div className="space-y-3">
             {weeklyForecast.map((day, index) => {
               const Icon = day.icon;
               return (
                 <div
                   key={index}
-                  className="flex items-center gap-2 justify-between"
+                  className="flex items-center justify-between gap-2"
                 >
                   <div className="w-12 text-sm font-medium text-primary">
                     {day.day}
                   </div>
-                  <div className="flex items-center gap-4 flex-1">
+                  <div className="flex flex-1 items-center gap-4">
                     <div className="flex items-center gap-2 text-xs text-primary">
-                      <Droplet className="w-3 h-3" />
+                      <Droplet className="size-3" />
                       <span>{day.rain}%</span>
                     </div>
                     <div className="flex items-center gap-2 text-xs text-primary">
-                      <div className="w-3 h-3 flex items-center justify-center">
-                        <div className="w-2 h-2 border border-gray-400 rounded-full"></div>
+                      <div className="flex size-3 items-center justify-center">
+                        <div className="size-2 rounded-full border border-gray-400"></div>
                       </div>
                       <span>{`${day.wind}m/s`}</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Icon
-                      className="w-6 h-6 text-amber-400"
-                      strokeWidth={1.5}
-                    />
-                    <div className="text-sm font-semibold text-primary w-16 text-right">
+                    <Icon className="size-6 text-amber-400" strokeWidth={1.5} />
+                    <div className="w-16 text-right text-sm font-semibold text-primary">
                       {`${day.low}°`}/{`${day.high}°`}
                     </div>
                   </div>
@@ -147,7 +145,7 @@ export const WeatherCondition = () => {
   );
 
   return (
-    <div className="w-full  bg-background rounded-lg shadow-xl p-6 space-y-4">
+    <div className="w-full  space-y-4 rounded-lg bg-background p-6 shadow-xl">
       {/* Header */}
       <div className="flex items-start justify-between text-primary">
         <div>
@@ -157,10 +155,10 @@ export const WeatherCondition = () => {
       </div>
 
       {/* Current Temperature */}
-      <div className="flex items-center justify-between text-primary py-2">
+      <div className="flex items-center justify-between py-2 text-primary">
         <div className="flex items-center gap-3">
-          <Wind className="w-12 h-12" strokeWidth={1.5} />
-          <div className="text-4xl font-light whitespace-nowrap inline-flex items-center">
+          <Wind className="size-12" strokeWidth={1.5} />
+          <div className="inline-flex items-center whitespace-nowrap text-4xl font-light">
             1.4 m/s
           </div>
         </div>
@@ -171,7 +169,7 @@ export const WeatherCondition = () => {
       </div>
 
       {/* Hourly Forecast */}
-      <Card className="bg-background border backdrop-blur-sm rounded-3xl p-4 shadow-lg">
+      <Card className="rounded-3xl border bg-background p-4 shadow-lg backdrop-blur-sm">
         <div className="grid grid-cols-5 gap-2">
           {hourlyForecast.map((hour, index) => {
             const Icon = hour.icon;
@@ -180,11 +178,11 @@ export const WeatherCondition = () => {
                 key={`hour_${index}`}
                 className="flex flex-col items-center gap-2 text-center"
               >
-                <span className="text-xs text-primary font-medium">
+                <span className="text-xs font-medium text-primary">
                   {hour.time}
                 </span>
-                <Icon className="w-8 h-8 text-amber-400 " strokeWidth={1.5} />
-                <div className="text-xs text-blue-400 font-medium">
+                <Icon className="size-8 text-amber-400 " strokeWidth={1.5} />
+                <div className="text-xs font-medium text-blue-400">
                   {hour.rain}%
                 </div>
 
@@ -195,33 +193,33 @@ export const WeatherCondition = () => {
         </div>
       </Card>
 
-      <Card className="bg-background border backdrop-blur-sm rounded-3xl p-4 shadow-log">
+      <Card className="shadow-log rounded-3xl border bg-background p-4 backdrop-blur-sm">
         <div className="space-y-3">
           {weeklyForecast.map((day, index) => {
             const Icon = day.icon;
             return (
               <div
                 key={index}
-                className="flex items-center gap-2 justify-between"
+                className="flex items-center justify-between gap-2"
               >
                 <div className="w-12 text-sm font-medium text-primary">
                   {day.day}
                 </div>
-                <div className="flex items-center gap-4 flex-1">
+                <div className="flex flex-1 items-center gap-4">
                   <div className="flex items-center gap-2 text-xs text-primary">
-                    <Droplet className="w-3 h-3" />
+                    <Droplet className="size-3" />
                     <span>{day.rain}%</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-primary">
-                    <div className="w-3 h-3 flex items-center justify-center">
-                      <div className="w-2 h-2 border border-gray-400 rounded-full"></div>
+                    <div className="flex size-3 items-center justify-center">
+                      <div className="size-2 rounded-full border border-gray-400"></div>
                     </div>
                     <span>{`${day.wind}m/s`}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Icon className="w-6 h-6 text-amber-400" strokeWidth={1.5} />
-                  <div className="text-sm font-semibold text-primary w-16 text-right">
+                  <Icon className="size-6 text-amber-400" strokeWidth={1.5} />
+                  <div className="w-16 text-right text-sm font-semibold text-primary">
                     {`${day.low}°`}/{`${day.high}°`}
                   </div>
                 </div>

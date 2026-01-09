@@ -1,13 +1,22 @@
 import { Home, PanelLeft, Folder, Users, User2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { NavLink, useNavigate, useNavigation } from 'react-router';
+import { toast } from 'sonner';
 
 import logo from '@/assets/logo.svg';
 import { Button } from '@/components/ui/button';
 import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer';
 import { paths } from '@/config/paths';
+import { DockBar } from '@/features/dockBar/components/dock-bar';
+import { AppHeader } from '@/features/header/app-header';
+import { AppHeader2 } from '@/features/header/header2';
+import { MapComponent } from '@/features/map/components/map-component';
+import { NetworkStation } from '@/features/networkStations/components/network-station';
+import { StationPanel } from '@/features/networkStations/components/station-panel';
+import { WeatherCondition } from '@/features/weather/component/weather-condition';
 import { ROLES } from '@/lib/authorization';
 import { cn } from '@/utils/cn';
+
 import { AppSidebar } from '../app-sidebar';
 import {
   DropdownMenu,
@@ -17,13 +26,6 @@ import {
   DropdownMenuTrigger,
 } from '../ui/dropdown';
 import { Link } from '../ui/link';
-import { MapComponent } from '@/features/map/components/map-component';
-import { NetworkStation } from '@/features/networkStations/components/network-station';
-import { DockBar } from '@/features/dockBar/components/dock-bar';
-import { AppHeader } from '@/features/header/app-header';
-import { AppHeader2 } from '@/features/header/header2';
-import { WeatherCondition } from '@/features/weather/component/weather-condition';
-import { toast } from 'sonner';
 
 type SideNavigationItem = {
   name: string;
@@ -97,9 +99,9 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
       <aside className="absolute left-4 top-5 z-20 flex w-80 flex-col gap-3">
         <WeatherCondition />
-        <NetworkStation />
+        {/* <NetworkStation /> */}
 
-        <NetworkStation />
+        <StationPanel />
       </aside>
       <DockBar />
       <MapComponent />
