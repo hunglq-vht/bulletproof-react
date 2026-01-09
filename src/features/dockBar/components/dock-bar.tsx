@@ -15,7 +15,7 @@ export const DockBar = () => {
   ];
   return (
     <div className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 bg-background rounded-md">
-      <div className="flex items-center gap-3 bg-background rounded-md px-2 py-1 backdrop-blur-md shadow-lg text-sm">
+      <div className="flex items-center  bg-background rounded-md px-2 py-1 backdrop-blur-md shadow-lg text-sm">
         {menuItems.map((item) => {
           return (
             <button

@@ -21,6 +21,7 @@ import { MapComponent } from '@/features/map/components/map-component';
 import { NetworkStation } from '@/features/networkStations/components/network-station';
 import { DockBar } from '@/features/dockBar/components/dock-bar';
 import { AppHeader } from '@/features/header/app-header';
+import { AppHeader2 } from '@/features/header/header2';
 
 type SideNavigationItem = {
   name: string;
@@ -84,7 +85,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted-foreground">
-      <AppHeader />
+      <AppHeader2 />
 
       <aside className="absolute left-4 top-5 z-20 flex w-80 flex-col gap-3">
         <NetworkStation />

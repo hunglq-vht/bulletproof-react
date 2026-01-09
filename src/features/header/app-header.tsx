@@ -13,16 +13,19 @@ export const AppHeader = () => {
       </header>
 
       <div className="absolute z-20 top-1 right-1 h-16 items-center flex gap-2">
-        <p className="text-primary">11:11 UTC</p>
-        <InputGroup className="border">
-          <InputGroupInput placeholder="Tìm kiếm chuyến bay" />
+        <h4 className="text-primary font-semibold">11:11 UTC</h4>
+        <InputGroup className="outline-none">
+          <InputGroupInput
+            placeholder="Tìm kiếm chuyến bay"
+            className="bg-primary outline-none"
+          />
           <InputGroupAddon align="inline-end">
             <div className=" text-primary flex size-4 items-center justify-center">
               <Search />
             </div>
           </InputGroupAddon>
         </InputGroup>
-        <UserSquare size={40} className="text-primary" />
+        <UserSquare size={48} className="text-primary" />
       </div>
 
       <div className="absolute top-1 left-1/2 -translate-x-1/2 z-20 h-16  items-center">
